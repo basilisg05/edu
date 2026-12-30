@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Πληροφορική | Μαθησιακά αντικείμενα</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded&icon_names=backpack,child_care,contrast,school,terminal&display=block" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="bar">
+      <h1>Πληροφορική</h1>
+      <button id="theme" type="button" aria-label="Αλλαγή θέματος">contrast</button>
+    </div>
+    <p>Διάλεξε βαθμίδα και τάξη.</p>
+  </header>
+  <div class="filters" role="group" aria-label="Βαθμίδα"><button type="button" data-f="all" aria-pressed="true">Όλα</button><button type="button" data-f="dimotiko" aria-pressed="false">Δημοτικό</button><button type="button" data-f="gymnasio" aria-pressed="false">Γυμνάσιο</button><button type="button" data-f="lykeio" aria-pressed="false">Γενικό Λύκειο</button><button type="button" data-f="epal" aria-pressed="false">ΕΠΑΛ</button></div>
+  <div class="grid">
+  <section class="dimotiko">
+    <span class="icon" aria-hidden="true">child_care</span>
+    <h2>Δημοτικό</h2>
+    <nav aria-label="Τάξεις: Δημοτικό"><a href="dimotiko/a/index.html" aria-label="Δημοτικό, Α τάξη">Α</a><a href="dimotiko/b/index.html" aria-label="Δημοτικό, Β τάξη">Β</a><a href="dimotiko/g/index.html" aria-label="Δημοτικό, Γ τάξη">Γ</a><a href="dimotiko/d/index.html" aria-label="Δημοτικό, Δ τάξη">Δ</a><a href="dimotiko/e/index.html" aria-label="Δημοτικό, Ε τάξη">Ε</a><a href="dimotiko/st/index.html" aria-label="Δημοτικό, ΣΤ τάξη">ΣΤ</a></nav>
+  </section>
+  <section class="gymnasio">
+    <span class="icon" aria-hidden="true">backpack</span>
+    <h2>Γυμνάσιο</h2>
+    <nav aria-label="Τάξεις: Γυμνάσιο"><a href="gymnasio/a/index.html" aria-label="Γυμνάσιο, Α τάξη">Α</a><a href="gymnasio/b/index.html" aria-label="Γυμνάσιο, Β τάξη">Β</a><a href="gymnasio/g/index.html" aria-label="Γυμνάσιο, Γ τάξη">Γ</a></nav>
+  </section>
+  <section class="lykeio">
+    <span class="icon" aria-hidden="true">school</span>
+    <h2>Γενικό Λύκειο</h2>
+    <nav aria-label="Τάξεις: Γενικό Λύκειο"><a href="lykeio/a/index.html" aria-label="Γενικό Λύκειο, Α τάξη">Α</a><a href="lykeio/b/index.html" aria-label="Γενικό Λύκειο, Β τάξη">Β</a><a href="lykeio/g/index.html" aria-label="Γενικό Λύκειο, Γ τάξη">Γ</a></nav>
+  </section>
+  <section class="epal">
+    <span class="icon" aria-hidden="true">terminal</span>
+    <h2>ΕΠΑΛ</h2>
+    <nav aria-label="Τάξεις: ΕΠΑΛ"><a href="epal/a/index.html" aria-label="ΕΠΑΛ, Α τάξη">Α</a><a href="epal/b/index.html" aria-label="ΕΠΑΛ, Β τάξη">Β</a><a href="epal/g/index.html" aria-label="ΕΠΑΛ, Γ τάξη">Γ</a></nav>
+  </section>
+  </div>
+</main>
+<footer>Δημιουργία: Βασίλης Γκόλφος</footer>
+<script src="theme.js"></script>
+<script>
+  const buttons = document.querySelectorAll('[data-f]');
+  function show(f) {
+    buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
+    document.querySelectorAll('section').forEach(s => s.hidden = f !== 'all' && !s.classList.contains(f));
+    save('level', f);
+  }
+  buttons.forEach(b => b.onclick = () => { history.replaceState(null, '', '#' + b.dataset.f); show(b.dataset.f); });
+  const last = location.hash.slice(1) || load('level');
+  if ([...buttons].some(b => b.dataset.f === last)) show(last);
+</script>
+</body>
+</html>

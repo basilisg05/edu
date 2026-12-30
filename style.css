@@ -1,0 +1,55 @@
+
+  :root { color-scheme:light dark;
+    --surface:#f8f9ff; --on:#191c20; --variant:#43474e; --container:#eceef4;
+    --primary:#36618e; --on-primary:#fff; --p:#d1e4ff; --on-p:#001d36;
+    --s:#d6e3f7; --on-s:#0f1c2b; --t:#f2daff; --on-t:#251431; }
+  @media (prefers-color-scheme:dark) { :root:not([data-theme="light"]) { color-scheme:dark;
+    --surface:#111418; --on:#e1e2e8; --variant:#c3c6cf; --container:#1d2024;
+    --primary:#a0cafd; --on-primary:#003258; --p:#194975; --on-p:#d1e4ff;
+    --s:#3b4858; --on-s:#d6e3f7; --t:#523f5f; --on-t:#f2daff; } }
+  :root[data-theme="light"] { color-scheme:light; }
+  :root[data-theme="dark"] { color-scheme:dark; --surface:#111418; --on:#e1e2e8; --variant:#c3c6cf; --container:#1d2024;
+    --primary:#a0cafd; --on-primary:#003258; --p:#194975; --on-p:#d1e4ff;
+    --s:#3b4858; --on-s:#d6e3f7; --t:#523f5f; --on-t:#f2daff; }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  .bar { display:flex; justify-content:space-between; align-items:start; gap:1rem; }
+  button { font:500 .95rem Roboto, system-ui, sans-serif; cursor:pointer; color:var(--on);
+    background:none; border:1px solid var(--variant); border-radius:2rem; padding:.6rem 1rem; }
+  button[aria-pressed="true"] { background:var(--s); color:var(--on-s); border-color:var(--s); }
+  button:focus-visible { outline:3px solid var(--primary); outline-offset:2px; }
+  #theme { font-family:'Material Symbols Rounded'; font-size:1.5rem; line-height:1; width:3rem; height:3rem;
+    padding:0; flex:none; overflow:hidden; border:0; background:var(--container); }
+  .filters { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.5rem; }
+  footer { text-align:center; color:var(--variant); padding:2rem 1rem; }
+  body { margin:0; background:var(--surface); color:var(--on); font-family:Roboto, system-ui, sans-serif; }
+  main { max-width:52rem; margin:0 auto; padding:3rem 1rem; }
+  h1 { font-size:clamp(2.25rem,8vw,3.5rem); font-weight:400; margin:0 0 .5rem; }
+  header p { color:var(--variant); font-size:1.125rem; margin:0 0 2rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(18rem,1fr)); gap:1rem; }
+  section { background:var(--container); border-radius:1.75rem; padding:1.5rem; }
+  .icon { font-family:'Material Symbols Rounded'; font-size:2rem; line-height:1; display:inline-block;
+    width:3.5rem; height:3.5rem; padding:.75rem; border-radius:1rem; overflow:hidden; background:var(--p); color:var(--on-p); }
+  .gymnasio .icon { background:var(--s); color:var(--on-s); }
+  .lykeio .icon { background:var(--t); color:var(--on-t); }
+  h2 { font-size:1.5rem; font-weight:500; margin:1rem 0; }
+  nav { display:flex; flex-wrap:wrap; gap:.5rem; }
+  section nav a { min-width:3rem; height:3rem; display:grid; place-items:center; border-radius:1.5rem;
+    background:var(--primary); color:var(--on-primary); font-weight:700; text-decoration:none;
+    transition:border-radius .2s; }
+  nav section nav a:hover, section nav a:active { border-radius:.75rem; }
+  section nav a:focus-visible { outline:3px solid var(--on); outline-offset:2px; }
+  @media (prefers-reduced-motion:reduce) { section nav a { transition:none; } }
+  .back { color:var(--primary); font-weight:500; display:inline-block; margin-bottom:1.5rem; }
+  .card { display:block; background:var(--container); color:var(--on); border-radius:1.75rem; padding:1.5rem; margin-bottom:1rem; text-decoration:none; }
+  a.card:hover, a.card:focus-visible { background:var(--p); color:var(--on-p); }
+  .card h2 { margin-top:0; }
+  .bits { display:grid; grid-template-columns:repeat(4,1fr); gap:.5rem; margin:1rem 0; }
+  .bits button { font-size:2rem; padding:1rem 0; border-radius:1rem; }
+  .crumbs { margin-bottom:1.5rem; }
+  .crumbs ol { display:flex; flex-wrap:wrap; align-items:center; gap:.25rem; list-style:none; margin:0; padding:0; }
+  .crumbs li + li::before { content:"›"; color:var(--variant); margin-right:.25rem; }
+  .crumbs a, .crumbs span { display:inline-block; padding:.4rem .75rem; border-radius:2rem; }
+  .crumbs a { color:var(--primary); font-weight:500; text-decoration:none; }
+  .crumbs a:hover, .crumbs a:focus-visible { background:var(--container); }
+  .crumbs span { background:var(--s); color:var(--on-s); }

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Δυαδικό σύστημα</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded&icon_names=backpack,child_care,contrast,school,terminal&display=block" rel="stylesheet">
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+<main>
+  <nav class="crumbs" aria-label="Διαδρομή"><ol><li><a href="../../../index.html#all">Αρχική</a></li><li><a href="../../../index.html#lykeio">Γενικό Λύκειο</a></li><li><a href="../index.html">Α΄ τάξη</a></li><li><span aria-current="page">Δυαδικό σύστημα</span></li></ol></nav>
+  <header class="bar">
+    <h1>Δυαδικό σύστημα</h1>
+    <button id="theme" type="button" aria-label="Αλλαγή θέματος">contrast</button>
+  </header>
+  <div class="card">
+    <h2>Σχημάτισε τον αριθμό <span id="goal"></span></h2>
+    <p>Πάτα τα κουμπιά για να αλλάξεις τα bit. Κάθε θέση αξίζει 8, 4, 2 ή 1.</p>
+    <div class="bits"></div>
+    <p id="result" aria-live="polite"></p>
+    <button id="next" type="button">Νέος αριθμός</button>
+  </div>
+  <script>
+    const box = document.querySelector('.bits');
+    let goal = 0;
+    const bits = [8, 4, 2, 1].map(value => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.onclick = () => { b.textContent = b.textContent === '0' ? '1' : '0'; update(b); };
+      box.append(b);
+      return { b, value };
+    });
+    function update() {
+      let sum = 0;
+      bits.forEach(({ b, value }) => {
+        const on = b.textContent === '1';
+        b.setAttribute('aria-pressed', on);
+        b.setAttribute('aria-label', 'Θέση ' + value + ': ' + b.textContent);
+        if (on) sum += value;
+      });
+      document.getElementById('result').textContent =
+        sum === goal ? 'Σωστά! Το ' + goal + ' στο δυαδικό είναι ' + goal.toString(2).padStart(4, '0') + '.' : 'Τώρα έχεις: ' + sum;
+    }
+    function start() {
+      let n;
+      do { n = 1 + Math.floor(Math.random() * 15); } while (n === goal);
+      goal = n;
+      document.getElementById('goal').textContent = goal;
+      bits.forEach(({ b }) => b.textContent = '0');
+      update();
+    }
+    document.getElementById('next').onclick = start;
+    start();
+  </script>
+</main>
+<footer>Δημιουργία: Βασίλης Γκόλφος</footer>
+<script src="../../../theme.js"></script>
+</body>
+</html>
